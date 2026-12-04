@@ -1,0 +1,38 @@
+<section
+  class="mx-auto max-w-xl rounded-2xl border border-amber-300/15 bg-white/[0.035] px-6 py-10 text-center shadow-2xl shadow-black/20 sm:px-10 sm:py-12"
+  aria-labelledby="error-title"
+>
+  <div
+    class="mx-auto mb-6 flex size-14 items-center justify-center rounded-full border border-amber-300/25 bg-amber-300/10 text-amber-200"
+    aria-hidden="true"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      class="size-7"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M10.3 3.9 1.9 18.5A1.7 1.7 0 0 0 3.4 21h17.2a1.7 1.7 0 0 0 1.5-2.5L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+    </svg>
+  </div>
+  <p class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-amber-200/80">
+    Message not sent
+  </p>
+  <h1 id="error-title" class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+    We couldn't send your message
+  </h1>
+  <p class="mx-auto mt-4 max-w-md text-sm leading-6 text-blue-100/70 sm:text-base">
+    Something interrupted the delivery. Your message wasn’t sent—please try again in a moment.
+  </p>
+  <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <a href="/#contact" class="btn-primary">Try again</a>
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-5 text-sm font-medium text-blue-100/80 transition hover:border-white/30 hover:text-white"
+    >
+      Back to home
+    </a>
+  </div>
+</section>
