@@ -1,4 +1,9 @@
 import { Resend } from "resend";
+import {
+    RESEND_API_KEY,
+    CONTACT_TO_EMAIL,
+    RESEND_FROM_EMAIL,
+} from "astro:env/server";
 
 export const prerender = false;
 
@@ -24,44 +29,26 @@ export async function POST({ request, redirect }) {
         return redirect("/error", 303);
     }
 
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const contactToEmail = process.env.CONTACT_TO_EMAIL;
-
-    if (!resendApiKey || !contactToEmail) {
-        console.error("Missing RESEND_API_KEY or CONTACT_TO_EMAIL in server environment");
+    if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !RESEND_FROM_EMAIL) {
+        console.error(
+            "Missing RESEND_API_KEY, CONTACT_TO_EMAIL, or RESEND_FROM_EMAIL",
+        );
         return redirect("/error", 303);
     }
 
-    const resend = new Resend(resendApiKey);
+    const resend = new Resend(RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+        from: RESEND_FROM_EMAIL,
+        to: CONTACT_TO_EMAIL,
+        replyTo: email,
+        subject: "New website contact message",
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    });
 
-    try {
-        const { data, error } = await resend.emails.send({
-            from: process.env.RESEND_FROM_EMAIL || "Website Contact <onboarding@resend.dev>",
-            to: [contactToEmail],
-            replyTo: email,
-            subject: `New website contact message from ${name}`,
-            text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-            html: `<p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Message:</strong></p><p>${escapeHtml(message).replaceAll("\n", "<br>")}</p>`,
-        });
-
-        if (error) {
-            console.error("Resend delivery error:", error);
-            return redirect("/error", 303);
-        }
-
-        console.log("Contact email sent:", data?.id);
-        return redirect("/thanks", 303);
-    } catch (error) {
-        console.error("Could not send contact email:", error);
+    if (error) {
+        console.error(error);
         return redirect("/error", 303);
     }
-}
 
-function escapeHtml(value) {
-    return value
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+    return redirect("/thanks", 303);
 }

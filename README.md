@@ -41,3 +41,11 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Contact form email
+
+The contact form sends mail through Resend. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`,
+and `RESEND_FROM_EMAIL` in your local and production environments. `RESEND_FROM_EMAIL`
+must use a domain verified in Resend (with its DNS authentication records configured);
+the shared `onboarding@resend.dev` sender is not used. Keep the submitter's address as
+the reply-to address rather than using it as the sender.
